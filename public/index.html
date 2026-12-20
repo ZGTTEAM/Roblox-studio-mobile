@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="ZGT Studio Companion – mobilos Roblox Studio kiegészítő és 3D sandbox.">
+  <title>ZGT Studio Companion</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZGT <b>STUDIO</b><small>COMPANION</small></span></a>
+    <span id="connectionBadge" class="status offline"><i></i> Offline</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ZGT TEAM · EARLY ACCESS</p>
+      <h1>Your studio.<br><span>In your pocket.</span></h1>
+      <p class="sub">Mobilos vezérlő és önálló 3D tesztpálya – egy helyen.</p>
+    </section>
+    <nav class="tabs" aria-label="Fő nézetek">
+      <button class="tab active" data-tab="sandbox">3D Sandbox</button>
+      <button class="tab" data-tab="controller">Studio Controller</button>
+      <button class="tab" data-tab="checker">Game Checker</button>
+      <button class="tab" data-tab="account">Account</button>
+    </nav>
+    <section id="sandboxPanel" class="panel">
+      <div class="section-head"><div><p class="eyebrow">STANDALONE EDITOR</p><h2>3D Sandbox</h2></div><span class="tag">THREE.JS</span></div>
+      <div class="toolbar">
+        <button id="addCube" class="primary">＋ Add cube</button>
+        <button id="addSphere" class="secondary">＋ Sphere</button>
+        <button id="resetScene" class="secondary">Reset</button>
+      </div>
+      <div id="viewport" aria-label="3D szerkesztő nézet"><div class="viewport-hint">Drag to rotate · Pinch / scroll to zoom</div></div>
+      <div class="editor-grid">
+        <div class="subpanel"><h3>Explorer <span id="objectCount">0</span></h3><div id="objectList" class="object-list"><p class="muted">Még nincs objektum.</p></div></div>
+        <div class="subpanel"><h3>Properties</h3><div id="properties" class="properties"><p class="muted">Válassz ki egy objektumot.</p></div></div>
+      </div>
+      <p class="note">A sandbox külön fut a Roblox Studiotól. A változtatások jelenleg ebben a böngészős munkamenetben élnek.</p>
+    </section>
+    <section id="controllerPanel" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">LOCAL STUDIO BRIDGE</p><h2>Studio Controller</h2></div><span class="tag">PREVIEW</span></div>
+      <p class="muted">Csatlakoztasd a PC-s Studio plugint ugyanahhoz a helyi hálózathoz. A bridge csak engedélyezett műveleteket fogad.</p>
+      <div class="controller-card"><div class="control-row"><span>Studio connection</span><b id="studioState">Not connected</b></div><div class="control-row"><span>Place</span><b id="placeName">—</b></div><div class="control-row"><span>Selection</span><b id="selectionCount">0 objects</b></div><button id="refreshState" class="primary full">Refresh status</button></div>
+      <div class="subpanel"><h3>Explorer</h3><div id="studioExplorer" class="object-list"><p class="muted">Várakozás a Studio pluginra…</p></div></div>
+      <p class="note">A mobilos vezérléshez a PC-n futó helyi bridge és a Studio plugin szükséges. A webes felület nem próbálja megkerülni a Roblox Studio jogosultságait.</p>
+    </section>
+    <section id="checkerPanel" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">PROJECT DIAGNOSTICS</p><h2>Game Checker</h2></div><span class="tag">BETA</span></div>
+      <p class="muted">Első verzió: alap projektellenőrző jelentés a később feltöltött Studio-diagnosztikához.</p>
+      <button id="runCheck" class="primary">Run demo checks</button>
+      <div id="checkResults" class="check-results"><p class="muted">Még nem futott ellenőrzés.</p></div>
+    </section>
+    <section id="accountPanel" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">ACCOUNT CONNECTION</p><h2>Roblox Account</h2></div><span class="tag">NOT CONNECTED</span></div>
+      <div class="account-card"><div class="avatar">R</div><div><b>Roblox account connector</b><p class="muted">OAuth 2.0 támogatás előkészítés alatt.</p></div></div>
+      <p class="note safe">Biztonság: soha ne add meg itt a Roblox-jelszavadat vagy a .ROBLOSECURITY cookie-dat. Csak hivatalos OAuth engedélyezési folyamat használható, ha elérhető.</p>
+    </section>
+  </main>
+  <footer>ZGT TEAM <span>·</span> Studio Companion 0.1.0</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
